@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "falsifiability.fyi: a one-page guide to falsifiability",
+  "license": "CC0-1.0",
   "scripts": {
     "build": "rm -rf public && mkdir -p public && cp -R static/. public/ && serve-the-source --content content --out public --base falsifiability.fyi",
     "dev": "npm run build && wrangler dev",

@@ -30,6 +30,10 @@ curl -H 'Accept: text/markdown' https://falsifiability.fyi/
 curl https://falsifiability.fyi/index.md
 ```
 
+## License
+
+The page, its Markdown copy and the code are dedicated to the public domain under [CC0 1.0](LICENSE).
+
 ---
 
 Generated with Claude by Lothrop @ [Cycle Five Syndicate](https://cyclefive.xyz).
