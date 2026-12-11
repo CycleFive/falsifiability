@@ -1,12 +1,12 @@
 # falsifiability.fyi
 
-A one-page guide to a single idea: if nothing could prove a claim wrong, it is not telling you anything about the world.
+A one-page guide to a simple idea, with surprising depth: if nothing could prove a claim wrong, it tells you nothing about the world.
 
 Live at <https://falsifiability.fyi>.
 
 ## Found a mistake?
 
-[Open a correction](https://github.com/CycleFive/falsifiability/issues/new?template=correction.yml). Quote the sentence, say what it should say, and cite a source if you can. You can also email falsifiability@cyclefive.xyz.
+[Open a correction](https://github.com/CycleFive/falsifiability/issues/new?template=correction.yml). Quote the sentence, say what it should say, and cite a source if you can. You can also email <falsifiability@cyclefive.xyz>.
 
 ## Layout
 
