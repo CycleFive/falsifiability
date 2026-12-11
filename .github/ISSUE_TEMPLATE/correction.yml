@@ -1,0 +1,30 @@
+name: Correction
+description: Something on falsifiability.fyi is wrong, misleading, or badly cited.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Which part of the page? (for example "History", "Mathematics", or an example's title)
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the page says
+      description: Quote the sentence or formula.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should say, and why
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: A citation, link, or worked counterexample helps a lot.

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falsifiability</title>
+<meta name="description" content="A one-page guide to falsifiability: the definition, its history, examples of falsifiable and unfalsifiable claims, and what it means in mathematics.">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta name="claude:search" content="A single-purpose explainer on falsifiability, Karl Popper's test for whether a claim belongs to empirical science. It covers the definition and its logic, the history from Hume to Popper and his critics, a filterable set of falsifiable and unfalsifiable example claims with a quiz mode, and a rigorous section on how falsifiability applies to mathematics. Minimal black, white and red poster style with a field of white swans and one black swan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE public service poster: clinical, certain, unhurried; depth on demand
+   IDEA the black swan: a field of confirming instances and the one that refutes
+   PICTURE full-width lake of drawn white swans with one black swan gliding in
+   COLOUR white or night ground, black ink, swan-bill red as the one accent; maths band is a chalkboard field
+   TYPE Archivo condensed 800 for display and labels, Source Serif 4 for reading
+   LAYOUT title across the top, definition beside it, swans full bleed beneath; phone stacks title, swans, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#111213,#ecebe6);--mute:light-dark(#5a5e62,#a2a5a8);--line:light-dark(#e1e2df,#2b2d30);--panel:light-dark(#f4f4f2,#17191b);--water:light-dark(#e6eaea,#181b1d);--ripple:light-dark(#cfd6d6,#262a2d);--red:light-dark(#c8102e,#ff4d58);--sw:light-dark(#ffffff,#ecebe6);--swl:light-dark(#9aa2a3,#8d9396);--sws:light-dark(#e2e7e7,#c9cbc7);--bsl:light-dark(#000000,#6c7175);--mbg:light-dark(#141517,#1b1d20);--mink:#ecebe6;--mmute:#a6a9ad;--mline:#34373b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,.disp,nav,button,.tag,.lbl,th{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:82%}
+h1{font-size:clamp(38px,6.2vw,64px);line-height:1.02;letter-spacing:-.02em;font-weight:850;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.015em;font-weight:800;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:22px;line-height:1.15;font-weight:750;margin:0 0 .35em}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.read{max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:15px}
+nav.top{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px;padding-inline:max(5vw,16px)}
+nav.top .mark{font-weight:900;font-size:20px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+nav.top .mark b{color:var(--red)}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.scroll a{flex:none;text-decoration:none;font-size:16px;font-weight:600;padding:12px 10px;color:var(--mute)}
+.scroll a:hover{color:var(--ink)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;padding-bottom:28px}
+.hero .def{font-size:19px}
+.hero .def strong{font-family:Archivo,sans-serif;font-stretch:82%;font-size:20px}
+.fig{position:relative;height:clamp(230px,34vw,340px);background:var(--water)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:14px;font-size:16px}
+.cap b{font-family:Archivo,sans-serif;font-stretch:82%}
+.glide{animation:glide 1.6s cubic-bezier(.2,.7,.2,1) .5s both}
+@keyframes glide{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.glide{animation:none}}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.logic{font-size:19px;line-height:1.5}
+.logic .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.logic .row:last-child{border:0}
+.logic .f{font-style:italic;white-space:nowrap}
+.bad{color:var(--red)}
+.lbl{font-size:15px;font-weight:700;color:var(--mute);margin:0 0 8px;font-stretch:90%}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font-size:15px;font-weight:700;padding:10px 12px;border-bottom:2px solid currentColor;vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.h{white-space:nowrap}
+.ss{display:inline-flex;flex-direction:column;font-size:.6em;line-height:1;vertical-align:-.3em;margin-left:1px}
+.m{font-style:italic;white-space:nowrap}
+ol.ask{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px}
+ol.ask li{counter-increment:a;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px 14px}
+ol.ask li::before{content:counter(a);display:block;font:850 30px/1 Archivo,sans-serif;font-stretch:82%;color:var(--red);margin-bottom:6px}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:4px 32px;margin-top:8px}
+.myth div{padding:14px 0;border-top:1px solid var(--line)}
+.myth b{display:block;font-family:Archivo,sans-serif;font-stretch:82%;font-size:19px;margin-bottom:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+button{font-size:16px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:hover{border-color:var(--red)}
+.quiz{margin-left:auto;display:flex;gap:12px;align-items:center}
+.score{font-family:Archivo,sans-serif;font-stretch:82%;font-weight:700;white-space:nowrap}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:16px}
+.ex{border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;background:var(--bg)}
+.ex .dom{font:600 15px Archivo,sans-serif;font-stretch:90%;color:var(--mute);margin:0 0 6px}
+.ex h3{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;line-height:1.3;margin-bottom:14px}
+.tag{display:inline-block;font-size:15px;font-weight:800;padding:3px 10px;border-radius:3px;margin-bottom:10px;white-space:nowrap}
+.tag.f{background:var(--ink);color:var(--bg)}
+.tag.u{background:var(--red);color:#fff}
+.tag.e{border:1.5px solid var(--ink);padding:1.5px 8.5px}
+.ex p{font-size:16px;margin-bottom:.6em}
+.ex p b{font-family:Archivo,sans-serif;font-stretch:82%;font-size:16px}
+.guess{display:none;flex-wrap:wrap;gap:8px;margin-top:auto}
+.guess button{font-size:15px;padding:0 14px}
+.quizon .ex:not(.done) .ans{display:none}
+.quizon .ex:not(.done) .guess{display:flex}
+.verdict{font:800 16px Archivo,sans-serif;font-stretch:82%;margin:0 0 8px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .y{font:850 26px/1.1 Archivo,sans-serif;font-stretch:82%;white-space:nowrap}
+.tl .y.key{color:var(--red)}
+.tl p{margin:0}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:16px;margin-top:16px}
+.crit .card p:last-child{margin:0}
+.crit .keep{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:16px}
+blockquote{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-style:italic}
+blockquote footer{font:600 15px Archivo,sans-serif;font-stretch:90%;font-style:normal;margin-top:10px;opacity:.75}
+.math{background:var(--mbg);color:var(--mink);--line:var(--mline);--mute:var(--mmute);--panel:#202327;--bg:var(--mbg);--ink:var(--mink)}
+.math a{text-decoration-color:var(--red)}
+.thesis{list-style:none;padding:0;margin:20px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:2px 28px}
+.thesis li{border-top:2px solid var(--mink);padding:12px 0}
+.thesis b{display:block;font:800 21px/1.15 Archivo,sans-serif;font-stretch:82%;margin-bottom:4px}
+.sub{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px clamp(20px,4vw,56px);padding-top:clamp(28px,3vw,44px);margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--mline)}
+.sub h3{font-size:clamp(22px,2.4vw,28px);font-weight:800}
+.sub .body{max-width:74ch}
+.eq{font-size:20px;font-style:italic;padding:10px 0 14px;overflow-x:auto;white-space:nowrap}
+.eq.wrapok{white-space:normal}
+.reading{columns:3 18em;column-gap:40px}
+.reading section{break-inside:avoid;margin-bottom:28px}
+.reading h3{font-size:20px}
+.reading ul{list-style:none;padding:0;margin:0}
+.reading li{font-size:15.5px;line-height:1.5;padding:7px 0;border-top:1px solid var(--line)}
+footer.end{border-top:1px solid var(--line)}
+@media(max-width:820px){.hero,.cols,.sub{grid-template-columns:minmax(0,1fr)}.hero{gap:16px}}
+@media(max-width:600px){body{font-size:16.5px}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font:700 13px Archivo,sans-serif;font-stretch:90%;color:var(--mute)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.quiz{margin-left:0}.logic .row{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+<a class="mark" href="#top">Falsifiable<b>.</b></a>
+<div class="scroll"><a href="#definition">Definition</a><a href="#examples">Examples</a><a href="#history">History</a><a href="#mathematics">Mathematics</a><a href="#reading">Reading</a></div>
+</div></nav>
+
+<header class="band wrap" id="top" style="padding-bottom:0">
+<div class="hero">
+<h1>What would prove you wrong?</h1>
+<div class="def">
+<p><strong>Falsifiability:</strong> a claim is falsifiable if some possible observation would contradict it.</p>
+<p class="mute" style="margin:0">Karl Popper proposed it in 1934 as the line between empirical science and everything else. A claim that no possible observation could contradict tells you nothing about the world.</p>
+</div>
+</div>
+</header>
+<figure style="margin:0">
+<div class="fig" id="lake" role="img" aria-label="A lake of white swans with one black swan among them"><svg id="swans"></svg></div>
+<figcaption class="band wrap cap" style="padding-block:14px 0"><span>Every white swan agrees with <i>all swans are white</i>. <b id="nw">None of them</b> proves it. <b>One</b> black swan refutes it.</span><span class="mute small">Popper's example. Europeans first recorded black swans in Western Australia in 1697.</span></figcaption>
+</figure>
+
+<section class="band wrap" id="definition">
+<div class="cols">
+<div class="read">
+<h2>A claim has to stick its neck out</h2>
+<p>Popper's starting point was David Hume's problem of induction: no number of observed instances can prove a universal law. A thousand white swans, or a billion, are compatible with the next one being black. Confirmations are cheap, and almost any theory can collect them.</p>
+<p>What a finite observation can do is contradict. If a theory, together with its stated assumptions, predicts an observation and the observation fails, then something in that theory is false. This is the one valid inference in the picture, <i>modus tollens</i>, and Popper built his account of science on it.</p>
+<p>So a theory earns scientific status not by how much evidence agrees with it, but by how much it forbids. Each forbidden outcome is a <em>potential falsifier</em>. The more a theory forbids, the more it says, and the more severely it can be tested. A theory that survives a serious attempt to refute it is <em>corroborated</em>, which Popper was careful to distinguish from proved.</p>
+<p>Falsifiability comes in degrees. Popper's own example: <i>planets move in circles</i> is more falsifiable than <i>planets move in ellipses</i>. Three points fix a circle, so four observed positions can already refute it; an ellipse needs five, so the refutation needs six. The circle hypothesis says more, and it lost.</p>
+</div>
+<div>
+<div class="card logic" role="group" aria-label="The logic">
+<p class="lbl">The asymmetry</p>
+<div class="row"><span class="f">T ⊢ O</span><span>The theory predicts an observation.</span></div>
+<div class="row"><span class="f">¬O</span><span>The observation fails.</span></div>
+<div class="row"><span class="f">∴ ¬T</span><span>Valid. The theory, with its assumptions, is false.</span></div>
+<div class="row" style="margin-top:10px"><span class="f bad">O ∴ T</span><span>Invalid. A passed prediction never proves the theory.</span></div>
+</div>
+<div class="tw" style="margin-top:16px"><table class="stack">
+<thead><tr><th>Form</th><th>One observation can</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-l="Form">Universal <span class="m">∀x</span></td><td data-l="One observation can">refute it, never prove it</td><td data-l="Example">All swans are white.</td></tr>
+<tr><td data-l="Form">Existential <span class="m">∃x</span></td><td data-l="One observation can">prove it, never refute it</td><td data-l="Example">A black swan exists.</td></tr>
+<tr><td data-l="Form">Mixed <span class="m">∀x∃y</span></td><td data-l="One observation can">neither</td><td data-l="Example">Every disease has a cure somewhere.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3 style="margin-top:clamp(32px,4vw,56px)">Four questions to ask of any claim</h3>
+<ol class="ask">
+<li><b>What observation would show it false?</b> If the answer is nothing, it is not making an empirical claim.</li>
+<li><b>Was the prediction made before the data?</b> A result explained after the fact was never at risk.</li>
+<li><b>Are its terms measurable?</b> Words like <i>supports</i>, <i>balances</i> or <i>eventually</i> often hide the fact that nothing is forbidden.</li>
+<li><b>Are the escape hatches closed?</b> If every failure is met with a new excuse that is not itself testable, the claim has been made unfalsifiable after the fact.</li>
+</ol>
+
+<h3 style="margin-top:clamp(32px,4vw,56px)">What falsifiability is not</h3>
+<div class="myth">
+<div><b>Falsifiable is not false.</b>It means the claim could fail. The best scientific theories are highly falsifiable and have not failed.</div>
+<div><b>Unfalsifiable is not meaningless.</b>Popper rejected the Vienna Circle's view that untestable statements are nonsense. Ancient atomism was untestable for two thousand years and still guided science.</div>
+<div><b>One failed test is not the end.</b>A failure shows that something in the whole system of theory, instruments and assumptions is wrong, not which part. The history section covers this.</div>
+<div><b>It is not a property of words alone.</b>A sentence is falsifiable only once its terms are tied to observations. Sharpen the terms and an unfalsifiable claim can become a testable one.</div>
+</div>
+</section>
+
+<section class="band" id="examples" style="background:var(--panel);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>Falsifiable or not?</h2>
+<p class="read">Each claim below is sorted by whether any possible observation could contradict it, with the observation that would, or with a testable version of a claim that cannot. Turn on the quiz to hide the answers and judge for yourself.</p>
+<div class="ctrl" id="filters">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Science">Science</button><button aria-pressed="false" data-f="Health">Health</button><button aria-pressed="false" data-f="Mind and society">Mind and society</button><button aria-pressed="false" data-f="Everyday">Everyday</button><button aria-pressed="false" data-f="Edge cases">Edge cases</button>
+<span class="quiz"><span class="score" id="score" aria-live="polite"></span><button id="quizbtn" aria-pressed="false">Quiz me</button></span>
+</div>
+<div class="exs" id="exs"></div>
+</div>
+</section>
+
+<section class="band wrap" id="history">
+<h2>Where the idea came from, and what it survived</h2>
+<ol class="tl">
+<li><span class="y">1739</span><p><b>Hume's problem of induction.</b> In the <i>Treatise</i> (1739 to 1740) and the <i>Enquiry</i> (1748), David Hume argues that no number of past observations logically justifies a claim about unobserved cases. Popper accepted the argument completely and asked what science could be without induction.</p></li>
+<li><span class="y">1919</span><p><b>The eclipse.</b> Eddington's expedition tests Einstein's prediction that starlight passing the Sun bends by about 1.75 arcseconds, twice the Newtonian figure. Popper, then 17 in Vienna, is struck by the contrast with the theories of Marx, Freud and Adler, which seemed to find confirmation everywhere. Einstein's theory could have failed on a photographic plate.</p></li>
+<li><span class="y">1920s</span><p><b>The Vienna Circle.</b> Logical positivists propose verifiability as a criterion of meaning: a statement means something only if observation could verify it. Universal laws cannot be verified, which makes this criterion awkward for physics itself.</p></li>
+<li><span class="y key">1934</span><p><b><i>Logik der Forschung.</i></b> Popper's book (Vienna, dated 1935) replaces verification with falsification, and meaning with demarcation: falsifiability separates empirical science from metaphysics, logic and mathematics, without calling the others nonsense. English translation, <i>The Logic of Scientific Discovery</i>, 1959.</p></li>
+<li><span class="y">1963</span><p><b><i>Conjectures and Refutations.</i></b> Popper's essays give the slogan form: science grows by bold conjectures and severe attempts to refute them. He states the criterion as "falsifiability, or refutability, or testability."</p></li>
+<li><span class="y">1978</span><p><b>Popper corrects himself on Darwin.</b> Having called natural selection "a metaphysical research programme" in his autobiography, he states in <i>Dialectica</i> that the theory is testable after all. The criterion was applied, revised and applied again.</p></li>
+<li><span class="y">1982</span><p><b>The courts.</b> In <i>McLean v. Arkansas</i>, a federal judge lists testability and falsifiability among the marks of science in striking down a creation science law. In <i>Daubert</i> (1993) the US Supreme Court asks of expert testimony "whether it can be (and has been) tested," quoting Popper.</p></li>
+<li><span class="y">2010s</span><p><b>Preregistration.</b> In response to the replication crisis, researchers publish hypotheses, outcomes and analyses before collecting data. It is a practical way to keep a prediction falsifiable: the data can no longer choose the hypothesis.</p></li>
+</ol>
+
+<h3 style="margin-top:clamp(32px,4vw,56px)">The serious objections</h3>
+<div class="crit">
+<div class="card"><h3>Duhem and Quine: tests hit systems</h3><p>Pierre Duhem (1906) and W. V. O. Quine (1951) pointed out that a prediction follows from a theory only together with auxiliary assumptions, so a failed prediction does not say which premise to drop. When Uranus strayed from its Newtonian orbit, Le Verrier saved Newton by predicting a new planet, and Neptune was found in 1846. The same move for Mercury's orbit predicted Vulcan, which does not exist; general relativity explained the orbit instead.</p><p class="keep"><b>What survives:</b> rescuing a theory is legitimate when the rescue is itself testable, as Neptune was. Popper banned only ad hoc rescues that forbid nothing new.</p></div>
+<div class="card"><h3>Kuhn: science does not drop theories at the first anomaly</h3><p>Thomas Kuhn's <i>Structure of Scientific Revolutions</i> (1962) showed that working scientists tolerate anomalies for long periods within a paradigm, and abandon it only in a crisis and only for a replacement.</p><p class="keep"><b>What survives:</b> falsifiability as a property of claims, not a description of how scientists behave day to day.</p></div>
+<div class="card"><h3>Lakatos: judge research programmes</h3><p>Imre Lakatos (1970) proposed judging a series of theories with a protected core. A programme is progressive if its changes predict new facts that are then found, and degenerating if it only patches failures after the fact.</p><p class="keep"><b>What survives:</b> the demand for novel, risky predictions, now applied over time.</p></div>
+<div class="card"><h3>Probability: nothing is strictly forbidden</h3><p>"This coin is fair" is contradicted by no finite run of tosses. Popper (1934) answered with a methodological rule: agree in advance which highly improbable results will count as a refutation. Significance testing is a version of that rule, and so is the abuse of it when the rule is chosen after the data.</p><p class="keep"><b>What survives:</b> falsifiability by convention, which only works if the convention is fixed first.</p></div>
+<div class="card"><h3>Feyerabend and Laudan: no single criterion</h3><p>Paul Feyerabend's <i>Against Method</i> (1975) argued that no methodological rule survives the history of science intact. Larry Laudan (1983) argued that no criterion cleanly separates science from non-science.</p><p class="keep"><b>What survives:</b> even as one test among several, "what would refute this?" remains the question that most quickly exposes a claim that says nothing.</p></div>
+</div>
+</section>
+
+<section class="band math" id="mathematics">
+<div class="wrap">
+<h2>Mathematics</h2>
+<p class="read" style="font-size:19px">The usual answer is that mathematics is not falsifiable, and the discussion stops there. That answer is correct and nearly useless. Mathematical claims are refuted all the time, Popper's asymmetry reappears inside arithmetic in an exact form, and "unfalsifiable" has a precise mathematical meaning. In short:</p>
+<ol class="thesis">
+<li><b>Refuted by proof, not by observation.</b>A counterexample is a proof of a negation, checked by deduction.</li>
+<li><b>The asymmetry is internal.</b>A universal arithmetic claim can be refuted by one finite computation and confirmed by none.</li>
+<li><b>Unfalsifiable means independent.</b>And independence is always relative to a choice of axioms.</li>
+<li><b>Interpretation is what's at risk.</b>Mathematics meets observation only through a claim that some structure describes the world.</li>
+</ol>
+
+<div class="sub"><h3>Theorems are not hypotheses</h3><div class="body">
+<p>An empirical hypothesis is about the world and can be contradicted by it. A theorem is a claim that a statement follows from axioms by rules of inference. Nothing observed in a laboratory bears on whether a derivation is valid. That is why Popper placed logic and pure mathematics outside his criterion, while insisting, against the positivists, that they are perfectly meaningful and open to rational criticism.</p>
+<blockquote>"As far as the laws of mathematics refer to reality, they are not certain; and as far as they are certain, they do not refer to reality."<footer>Albert Einstein, "Geometry and Experience," Prussian Academy of Sciences, 1921</footer></blockquote>
+</div></div>
+
+<div class="sub"><h3>The asymmetry lives inside arithmetic</h3><div class="body">
+<p>Popper's table of universal and existential claims has an exact counterpart in the arithmetical hierarchy. Take <span class="m">φ</span> decidable, so each instance can be checked by a finite computation.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Class</th><th>Shape</th><th>A computation can</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td data-l="Class" class="h">Σ<span class="ss"><sup>0</sup><sub>1</sub></span></td><td data-l="Shape" class="m">∃n φ(n)</td><td data-l="A computation can">verify it, never refute it</td><td data-l="Examples">An odd perfect number exists. ZFC is inconsistent.</td></tr>
+<tr><td data-l="Class" class="h">Π<span class="ss"><sup>0</sup><sub>1</sub></span></td><td data-l="Shape" class="m">∀n φ(n)</td><td data-l="A computation can">refute it, never verify it</td><td data-l="Examples">Goldbach's conjecture. Fermat's Last Theorem. The Riemann hypothesis, which has an equivalent Π<span class="ss"><sup>0</sup><sub>1</sub></span> form. ZFC is consistent.</td></tr>
+<tr><td data-l="Class" class="h">Π<span class="ss"><sup>0</sup><sub>2</sub></span></td><td data-l="Shape" class="m">∀m ∃n φ(m,n)</td><td data-l="A computation can">in general neither</td><td data-l="Examples">The twin prime conjecture. The Collatz conjecture.</td></tr>
+</tbody></table></div>
+<p style="margin-top:1em">Π<span class="ss"><sup>0</sup><sub>1</sub></span> sentences are the falsifiable claims of mathematics: if Goldbach is false, a finite calculation exhibits the even number that is not a sum of two primes. Collatz shows the finer structure. A nontrivial cycle would be a finite refutation; an orbit that grows forever would refute it too, but no finite computation could display one. Verifying Collatz for every start below 2<sup>68</sup> (Barina, 2020) is, in Popper's terms, corroboration and nothing more.</p>
+</div></div>
+
+<div class="sub"><h3>When the evidence lied</h3><div class="body">
+<p>Hume's problem does not stay outside mathematics. These conjectures had overwhelming numerical support and were false.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Conjecture</th><th>The evidence</th><th>The refutation</th></tr></thead>
+<tbody>
+<tr><td data-l="Conjecture">Euler (1769): you need at least <span class="m">k</span> <span class="m">k</span>-th powers to sum to a <span class="m">k</span>-th power.</td><td data-l="The evidence">True for cubes by Fermat's Last Theorem for <span class="m">n</span> = 3; no counterexample for two centuries.</td><td data-l="The refutation">Lander and Parkin (1966): 27<sup>5</sup> + 84<sup>5</sup> + 110<sup>5</sup> + 133<sup>5</sup> = 144<sup>5</sup>. Elkies (1988) refuted the fourth-power case; the smallest is 95800<sup>4</sup> + 217519<sup>4</sup> + 414560<sup>4</sup> = 422481<sup>4</sup> (Frye).</td></tr>
+<tr><td data-l="Conjecture">Pólya (1919): for <span class="m">n</span> ≥ 2, at least half the numbers up to <span class="m">n</span> have an odd number of prime factors.</td><td data-l="The evidence">Held for every <span class="m">n</span> checked for decades.</td><td data-l="The refutation">Haselgrove (1958) proved it false without a counterexample. The smallest is <span class="h">906,150,257</span> (Tanaka, 1980).</td></tr>
+<tr><td data-l="Conjecture"><span class="m">π(x) &lt; li(x)</span>: the logarithmic integral always overestimates the prime count.</td><td data-l="The evidence">True for every <span class="m">x</span> ever computed.</td><td data-l="The refutation">Littlewood (1914): the inequality reverses infinitely often. The first reversal is thought to lie near 1.397 × 10<sup>316</sup> (Bays and Hudson, 2000).</td></tr>
+<tr><td data-l="Conjecture">Mertens (Stieltjes 1885, Mertens 1897): <span class="m">|M(n)| &lt; √n</span>.</td><td data-l="The evidence">No counterexample below 10<sup>16</sup>.</td><td data-l="The refutation">Odlyzko and te Riele (1985). No explicit counterexample is known; the smallest is below <span class="h">exp(1.96 × 10<sup>19</sup>)</span> (Kim and Nguyen, 2025).</td></tr>
+<tr><td data-l="Conjecture">The Borwein integrals: <span class="m">∫₀<sup>∞</sup> ∏ sinc(x/(2k+1)) dx = π/2</span>.</td><td data-l="The evidence">Exactly π/2 for the first seven cases, <span class="m">k</span> up to 6.</td><td data-l="The refutation">At <span class="m">k</span> = 7 it is <span class="h">π/2 − 2.31 × 10<sup>−11</sup></span>, because 1/3 + 1/5 + … + 1/15 exceeds 1 (D. and J. Borwein, 2001).</td></tr>
+</tbody></table></div>
+<p style="margin-top:1em">There is one decisive difference from science. An empirical falsifier is itself fallible: the instrument might be wrong. A mathematical counterexample, once checked, refutes with certainty relative to the axioms. The Duhem–Quine problem largely disappears, which is why a single counterexample settles a conjecture and a single anomaly rarely settles a theory.</p>
+</div></div>
+
+<div class="sub"><h3>Unfalsifiable means independent</h3><div class="body">
+<p>Gödel (1931) showed that any consistent, effectively axiomatized theory containing basic arithmetic leaves some Π<span class="ss"><sup>0</sup><sub>1</sub></span> sentence undecided; by his second theorem, its own consistency is one. A sentence <span class="m">S</span> independent of a theory <span class="m">T</span> can be neither proved nor refuted there. That is the precise mathematical sense of "unfalsifiable," and unlike the empirical sense it is relative: add an axiom and the question may be settled.</p>
+<p>For Π<span class="ss"><sup>0</sup><sub>1</sub></span> sentences, independence has a striking consequence. Peano arithmetic proves every true Σ<span class="ss"><sup>0</sup><sub>1</sub></span> sentence, so if a Π<span class="ss"><sup>0</sup><sub>1</sub></span> sentence were false, its counterexample would be provable and the sentence would not be independent. <b>An independent Π<span class="ss"><sup>0</sup><sub>1</sub></span> sentence is true.</b> If Goldbach turned out to be unprovable and irrefutable in PA, that would show it is true.</p>
+<p>The continuum hypothesis is the other kind. Assuming ZFC is consistent, Gödel (1938) showed it cannot refute CH and Cohen (1963) showed it cannot prove it. CH is not an arithmetic statement, so no computation bears on it, and whether it has a determinate truth value at all is an open debate between those who seek new axioms that settle it and those who accept a multiverse of set-theoretic worlds.</p>
+</div></div>
+
+<div class="sub"><h3>Axioms can be refuted</h3><div class="body">
+<p>Axioms are not tested against observation, but a system of axioms is exposed to exactly one kind of falsifier: a derivation of a contradiction. In 1902 Russell wrote to Frege that the system of the <i>Grundgesetze</i>, through its Basic Law V, yields a contradiction: the class of all classes that are not members of themselves. One derivation refuted a system that had been years in the making, and Frege acknowledged it at once.</p>
+<p>So the consistency of a theory such as ZFC is a Π<span class="ss"><sup>0</sup><sub>1</sub></span> claim: falsifiable by a single finite proof of <span class="m">0 = 1</span>, and by Gödel's second theorem not provable within ZFC itself. Our confidence in it is corroboration in Popper's sense: decades of intense use without a contradiction. When Edward Nelson announced a proof that Peano arithmetic is inconsistent in 2011, the claim was checked, a gap was found within days, and he withdrew it. That is a falsification attempt, run the way Popper wanted.</p>
+<p>Gödel (1947) went further, arguing that new axioms could be justified "extrinsically," by the fruitfulness and verifiable consequences they produce. That is close to how a scientist weighs a theory.</p>
+</div></div>
+
+<div class="sub"><h3>Proofs and refutations</h3><div class="body">
+<p>Lakatos, who worked in Popper's department at the London School of Economics, carried the critical method into informal mathematics. <i>Proofs and Refutations</i> (1963 to 64, book 1976) follows Euler's formula <span class="m">V − E + F = 2</span> for polyhedra. Cauchy gave a proof; then came counterexamples, such as a picture frame with a tunnel, where <span class="m">V − E + F = 0</span>.</p>
+<p>Lakatos catalogs the responses. <i>Monster-barring</i> redefines "polyhedron" to exclude the counterexample. <i>Exception-barring</i> restricts the theorem's domain by fiat. <i>Lemma-incorporation</i> finds the step of the proof that the counterexample breaks and makes it a hypothesis: the formula holds for polyhedra whose surface is a sphere. The concept of the theorem was generated by its proof and its refutations, and the mature result is the Euler characteristic, <span class="m">V − E + F = 2 − 2g</span> for an orientable surface of genus <span class="m">g</span>.</p>
+<p>Lakatos called mathematics "quasi-empirical," a view Putnam (1975) reached independently: its practice runs on conjecture and criticism, with informal theorems acting as falsifiers of formal ones. The usual reply is that this describes discovery, not justification. Once a theorem is formalized and proved, the dialectic ends. Both can be true.</p>
+</div></div>
+
+<div class="sub"><h3>Refutation, constructively</h3><div class="body">
+<p>In intuitionistic logic and type theory, negation is defined as refutation: <span class="m">¬P :≡ P → ⊥</span>, a method that turns any proof of <span class="m">P</span> into a contradiction. A counterexample gives refutation directly. From <span class="m">n</span> and a proof of <span class="m">¬φ(n)</span> we get <span class="m">¬∀n φ(n)</span>, constructively.</p>
+<p>The converse is where Popper's picture gets interesting. For decidable <span class="m">φ</span>, the step from <span class="m">¬∀n φ(n)</span> to <span class="m">∃n ¬φ(n)</span> is equivalent to <b>Markov's principle</b>, which is not provable in intuitionistic arithmetic or in Martin-Löf type theory (Coquand and Mannaa, 2016); homotopy type theory, which only adds axioms such as univalence, does not assume it either. Knowing that a universal claim is false and holding its counterexample are different achievements. The disproofs of Pólya and Mertens were classical, of the first kind; Tanaka's 906,150,257 was the second.</p>
+<p>In homotopy type theory a proposition is a type with at most one element up to paths, and <span class="m">P → 𝟎</span> is itself always a proposition. Refutations carry no more information than the fact that they exist.</p>
+</div></div>
+
+<div class="sub"><h3>Where mathematics meets the world</h3><div class="body">
+<p>Mathematics becomes empirically falsifiable when it is applied, because application adds a claim that a structure describes something physical. Euclidean geometry is a consistent theory and its theorems are not in danger. The claim that physical space is Euclidean is empirical, and general relativity, tested in 1919, says it is false near masses.</p>
+<p>The same holds for arithmetic. Two raindrops that merge into one do not refute <span class="m">1 + 1 = 2</span>; they refute the claim that merging droplets is a model of addition. Popper made the related argument in 1946: the calculi of logic and arithmetic are not refuted when they fail to apply, but every particular application of them is an empirical, falsifiable claim.</p>
+<p>A modeler's question, then, is never whether the theorem is true. It is whether the interpretation forbids something that could happen, and whether it has been tested.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band wrap" id="reading">
+<h2>Further reading</h2>
+<div class="reading">
+<section><h3>Popper</h3><ul>
+<li>Karl Popper, <i>Logik der Forschung</i> (Vienna: Springer, 1934, dated 1935); <i>The Logic of Scientific Discovery</i> (London: Hutchinson, 1959).</li>
+<li>Karl Popper, <i>Conjectures and Refutations</i> (London: Routledge &amp; Kegan Paul, 1963), ch. 1, "Science: Conjectures and Refutations."</li>
+<li>Karl Popper, "Why are the calculuses of logic and arithmetic applicable to reality?", <i>Proceedings of the Aristotelian Society</i>, Supp. Vol. 20 (1946): 40–60; reprinted in <i>Conjectures and Refutations</i>.</li>
+<li>Karl Popper, <i>Objective Knowledge</i> (Oxford: Clarendon, 1972).</li>
+<li>Karl Popper, "Natural selection and the emergence of mind," <i>Dialectica</i> 32 (1978): 339–355.</li>
+<li>Stephen Thornton, <a href="https://plato.stanford.edu/entries/popper/">"Karl Popper,"</a> <i>Stanford Encyclopedia of Philosophy</i>.</li>
+</ul></section>
+<section><h3>Before and against</h3><ul>
+<li>David Hume, <i>A Treatise of Human Nature</i> (1739–40), Book I, Part III; <i>An Enquiry Concerning Human Understanding</i> (1748), §IV.</li>
+<li>Pierre Duhem, <i>La théorie physique: son objet, sa structure</i> (1906); <i>The Aim and Structure of Physical Theory</i> (Princeton, 1954).</li>
+<li>W. V. O. Quine, "Two dogmas of empiricism," <i>Philosophical Review</i> 60 (1951): 20–43.</li>
+<li>Thomas Kuhn, <i>The Structure of Scientific Revolutions</i> (Chicago, 1962).</li>
+<li>Imre Lakatos, "Falsification and the methodology of scientific research programmes," in Lakatos and Musgrave (eds.), <i>Criticism and the Growth of Knowledge</i> (Cambridge, 1970).</li>
+<li>Paul Feyerabend, <i>Against Method</i> (London: New Left Books, 1975).</li>
+<li>Larry Laudan, "The demise of the demarcation problem," in Cohen and Laudan (eds.), <i>Physics, Philosophy and Psychoanalysis</i> (Dordrecht: Reidel, 1983).</li>
+</ul></section>
+<section><h3>Mathematics</h3><ul>
+<li>Imre Lakatos, <i>Proofs and Refutations</i>, ed. Worrall and Zahar (Cambridge, 1976); first in <i>BJPS</i> 14 (1963–64).</li>
+<li>Imre Lakatos, "A renaissance of empiricism in the recent philosophy of mathematics?", <i>BJPS</i> 27 (1976).</li>
+<li>Hilary Putnam, "What is mathematical truth?", in <i>Mathematics, Matter and Method</i> (Cambridge, 1975).</li>
+<li>Kurt Gödel, "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I," <i>Monatshefte für Mathematik und Physik</i> 38 (1931).</li>
+<li>Kurt Gödel, "What is Cantor's continuum problem?", <i>American Mathematical Monthly</i> 54 (1947), revised 1964.</li>
+<li>Paul Cohen, "The independence of the continuum hypothesis," <i>PNAS</i> 50 (1963).</li>
+<li>Penelope Maddy, "Believing the axioms I and II," <i>Journal of Symbolic Logic</i> 53 (1988).</li>
+<li>Albert Einstein, "Geometrie und Erfahrung" (1921); "Geometry and Experience" in <i>Sidelights on Relativity</i> (1922).</li>
+<li>The Univalent Foundations Program, <i>Homotopy Type Theory: Univalent Foundations of Mathematics</i> (2013), ch. 3.</li>
+</ul></section>
+<section><h3>The counterexamples</h3><ul>
+<li>L. J. Lander and T. R. Parkin, "Counterexample to Euler's conjecture on sums of like powers," <i>Bull. AMS</i> 72 (1966): 1079.</li>
+<li>N. D. Elkies, "On A<sup>4</sup> + B<sup>4</sup> + C<sup>4</sup> = D<sup>4</sup>," <i>Mathematics of Computation</i> 51 (1988).</li>
+<li>C. B. Haselgrove, "A disproof of a conjecture of Pólya," <i>Mathematika</i> 5 (1958).</li>
+<li>A. M. Odlyzko and H. J. J. te Riele, "Disproof of the Mertens conjecture," <i>J. reine angew. Math.</i> 357 (1985).</li>
+<li>S. Kim and P. Q. Nguyen, "On counterexamples to the Mertens conjecture," arXiv:2502.21021 (2025).</li>
+<li>D. Borwein and J. M. Borwein, "Some remarkable properties of sinc and related integrals," <i>Ramanujan Journal</i> 5 (2001).</li>
+<li>D. Barina, "Convergence verification of the Collatz problem," <i>Journal of Supercomputing</i> 77 (2021).</li>
+</ul></section>
+<section><h3>Science and law</h3><ul>
+<li>F. W. Dyson, A. S. Eddington and C. Davidson, "A determination of the deflection of light by the Sun's gravitational field," <i>Phil. Trans. R. Soc. A</i> 220 (1920).</li>
+<li>Shawn Carlson, "A double-blind test of astrology," <i>Nature</i> 318 (1985): 419–425.</li>
+<li>Carl Sagan, <i>The Demon-Haunted World</i> (1995), ch. 10, "The dragon in my garage."</li>
+<li>Bertrand Russell, <i>The Analysis of Mind</i> (1921), lecture IX.</li>
+<li><i>McLean v. Arkansas Board of Education</i>, 529 F. Supp. 1255 (E.D. Ark. 1982).</li>
+<li><i>Daubert v. Merrell Dow Pharmaceuticals</i>, 509 U.S. 579 (1993).</li>
+</ul></section>
+</div>
+</section>
+
+<footer class="band wrap end small mute" style="padding-block:28px;display:grid;gap:10px">
+<p style="margin:0">Falsifiable. A one-page guide to a single idea: if nothing could prove a claim wrong, it is not telling you anything about the world.</p>
+<p style="margin:0"><b style="color:var(--ink)">Something incorrect?</b> Let us know: <a href="https://github.com/CycleFive/falsifiability/issues/new?template=correction.yml">open a correction on GitHub</a> or email <a href="mailto:falsifiability@cyclefive.xyz?subject=Correction%3A%20falsifiability.fyi">falsifiability@cyclefive.xyz</a>.</p>
+<p style="margin:0">Generated with Claude by Lothrop @ <a href="https://cyclefive.xyz">Cycle Five Syndicate</a>. This page is also served as Markdown to clients that ask for <code>text/markdown</code>. <a href="https://github.com/CycleFive/falsifiability">Source</a>.</p>
+</footer>
+
+<script>
+{
+const EX=[
+{d:'Science',v:'f',c:'Pure water at sea-level pressure boils at 100 °C.',w:'It names a substance, a condition and a number.',t:'A clean sample at one atmosphere boiling at 90 °C.'},
+{d:'Science',v:'f',c:'Starlight passing close to the Sun is bent by about 1.75 arcseconds.',w:'Einstein\'s 1915 prediction, twice the Newtonian value. It could have failed in 1919.',t:'Eclipse plates showing no bending, or only the Newtonian 0.87 arcseconds.'},
+{d:'Science',v:'f',c:'No rabbit fossils will ever be found in Precambrian rock.',w:'The answer attributed to J. B. S. Haldane when asked what would refute evolution. Common descent forbids a great many fossil orders.',t:'A rabbit fossil dated to more than 540 million years ago.'},
+{d:'Health',v:'f',c:'Drug X lowers systolic blood pressure by at least 5 mmHg more than placebo over 12 weeks.',w:'Outcome, size, comparison and timeframe are fixed in advance.',t:'A preregistered trial finding a smaller difference, or none.'},
+{d:'Health',v:'u',c:'This supplement supports your body\'s natural wellness.',w:'"Supports" and "wellness" name no measurable outcome. Any result is compatible with it.',x:'Name the outcome, the size and the timeframe, as in the claim about Drug X.'},
+{d:'Mind and society',v:'u',c:'Every human action springs from a feeling of inferiority.',w:'Popper\'s own example about Adler\'s theory as it was used: a man who pushes a child into water and a man who dives in to save one are both explained by it. A theory that explains every possible behavior forbids none.',x:'Predict which behavior a measured sense of inferiority makes more likely, and how much more.'},
+{d:'Mind and society',v:'u',c:'Everyone always acts out of self-interest.',w:'As usually defended, any generous act is reinterpreted as secretly selfish, so no behavior could count against it.',x:'"People give less when gifts are anonymous" is a prediction that can fail.'},
+{d:'Mind and society',v:'e',c:'Your sun sign shapes your personality.',w:'As stated it is vague enough to fit anyone. Sharpened, it was tested: in a double-blind study (Carlson, Nature, 1985), astrologers matched birth charts to personality profiles no better than chance.',t:'Falsifiable once sharpened, and it failed.'},
+{d:'Everyday',v:'u',c:'Everything happens for a reason.',w:'No event, good or bad, could count against it. The reason is supplied after the fact.',x:'"People who reframe setbacks recover faster" can be measured against a comparison group.'},
+{d:'Everyday',v:'u',c:'There is a dragon in my garage. It is invisible, floats, and breathes heatless fire.',w:'Carl Sagan\'s example. Each test (flour on the floor, an infrared camera) is met with a new property that defeats it.',x:'Any version that predicts a reading on some instrument.'},
+{d:'Everyday',v:'u',c:'The market will correct eventually.',w:'No size and no deadline. Whatever happens, it can still be "eventually."',x:'"The index will fall 10% from its peak before June 30" can fail by July.'},
+{d:'Edge cases',v:'e',c:'There is at least one black swan.',w:'Existential. One sighting proves it, but no finite search can show it false. Popper classed pure existence claims as unfalsifiable, though not unscientific when part of a testable theory.',t:'Verifiable, not falsifiable.'},
+{d:'Edge cases',v:'e',c:'This coin is fair.',w:'Probabilistic. Every sequence of tosses is possible, so none strictly contradicts it. It becomes falsifiable by agreeing in advance what counts as too improbable.',t:'600 or more heads in 1,000 tosses, more than six standard deviations from 500.'},
+{d:'Edge cases',v:'u',c:'The universe, with all our memories, was created five minutes ago.',w:'Bertrand Russell\'s hypothesis (1921). Every possible observation is equally compatible with it and with an old universe. It is logically possible and empirically empty.',x:'There is none, which is the point.'}];
+const L={f:'Falsifiable',u:'Not falsifiable',e:'It depends'};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('exs');
+box.innerHTML=EX.map((e,i)=>`<article class="ex" data-d="${esc(e.d)}" data-i="${i}"><p class="dom">${esc(e.d)}</p><h3>${esc(e.c)}</h3><div class="ans"><p class="verdict"></p><span class="tag ${e.v}">${L[e.v]}</span><p>${esc(e.w)}</p>${e.t?`<p><b>${e.v==='e'?'Verdict:':'Would refute it:'}</b> ${esc(e.t)}</p>`:''}${e.x?`<p><b>Testable version:</b> ${esc(e.x)}</p>`:''}</div><div class="guess" role="group" aria-label="Your answer"><button data-g="f">Falsifiable</button><button data-g="u">Not falsifiable</button><button data-g="e">It depends</button></div></article>`).join('');
+let filt='all',quiz=false,right=0,done=0;
+const sc=document.getElementById('score');
+const score=()=>{sc.textContent=quiz?`${right} of ${done} right`:''};
+document.getElementById('filters').addEventListener('click',ev=>{const b=ev.target.closest('button[data-f]');if(!b)return;filt=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);for(const a of box.children)a.hidden=!(filt==='all'||a.dataset.d===filt)});
+const qb=document.getElementById('quizbtn');
+qb.addEventListener('click',()=>{quiz=!quiz;qb.setAttribute('aria-pressed',quiz);qb.textContent=quiz?'Show all answers':'Quiz me';box.classList.toggle('quizon',quiz);right=0;done=0;for(const a of box.children){a.classList.remove('done');a.querySelector('.verdict').textContent=''}score()});
+box.addEventListener('click',ev=>{const b=ev.target.closest('button[data-g]');if(!b)return;const a=b.closest('.ex'),e=EX[+a.dataset.i];const ok=b.dataset.g===e.v;done++;if(ok)right++;a.querySelector('.verdict').textContent=ok?'Right.':`Not quite. You said: ${L[b.dataset.g]}.`;a.classList.add('done');score()});
+
+const s=document.getElementById('swans');
+const body='M14 34C14 42 24 46 36 46C48 46 56 40 60 30C55 34 48 34 42 33C34 32 26 30 20 30C16 30 14 32 14 34Z';
+const shade='M15 37C19 43 29 46 36 46C48 46 55 41 58 34C50 40 31 42 15 37Z';
+const sym=(id,fill,edge,shd,bill,mark,eye)=>`<symbol id="${id}" viewBox="0 0 64 50" overflow="visible"><path d="M17 49h40" stroke="var(--ripple)" stroke-width="1.5" stroke-linecap="round"/><path d="M21 32C10 25 10 13 18 9.5" fill="none" stroke="${edge}" stroke-width="6.4" stroke-linecap="round"/><path d="M21 32C10 25 10 13 18 9.5" fill="none" stroke="${fill}" stroke-width="4.4" stroke-linecap="round"/><circle cx="18.5" cy="9.6" r="3.7" fill="${fill}" stroke="${edge}"/><path d="${body}" fill="${fill}" stroke="${edge}"/><path d="${shade}" fill="${shd}"/><path d="M28 35C36 38 48 37 56 32" fill="none" stroke="${edge}" stroke-width="1.1"/><path d="M15.4 8.3L8.4 11.4L15.6 12.3Z" fill="${bill}"/>${mark}<circle cx="18.3" cy="8.8" r=".75" fill="${eye}"/></symbol>`;
+let first=true;
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const cw=W<520?58:76,ch=cw*.7,cols=Math.ceil(W/cw)+1,rows=Math.max(3,Math.ceil(H/ch));
+let r=20251210;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+const br=Math.min(rows-1,Math.floor(rows*.55)),bc=Math.floor(cols*.66);
+let out=`<defs>${sym('w','var(--sw)','var(--swl)','var(--sws)','#e07a1f','<circle cx="15.2" cy="9" r="1.3" fill="#1a1a1a"/>','#222')}${sym('b','#141414','var(--bsl)','#000','var(--red)','<path d="M11.2 10.3L11.8 12" stroke="#fff" stroke-width=".9"/>','var(--red)')}</defs>`,n=0,bk='';
+for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+const k=(.8+rnd()*.25)*cw/64,px=x*cw-cw*.4+(y%2?cw*.5:0)+(rnd()-.5)*14,py=y*ch-ch*.35+(rnd()-.5)*8,flip=rnd()<.3;
+if(y===br&&x===bc){bk=`<g class="${first?'glide':''}"><use href="#b" width="64" height="50" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${(k*1.08).toFixed(3)})"/></g>`;continue}
+const tf=flip?`translate(${(px+64*k).toFixed(1)} ${py.toFixed(1)}) scale(${(-k).toFixed(3)} ${k.toFixed(3)})`:`translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${k.toFixed(3)})`;
+out+=`<use href="#w" width="64" height="50" transform="${tf}"/>`;if(px>-20&&px<W-30&&py>-20&&py<H-30)n++}
+s.innerHTML=out+bk;first=false;document.getElementById('nw').textContent=`None of these ${n}`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

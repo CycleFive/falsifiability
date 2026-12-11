@@ -1,0 +1,15 @@
+{
+  "name": "falsifiability",
+  "private": true,
+  "type": "module",
+  "description": "falsifiability.fyi: a one-page guide to falsifiability",
+  "scripts": {
+    "build": "rm -rf public && mkdir -p public && cp -R static/. public/ && serve-the-source --content content --out public --base falsifiability.fyi",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "serve-the-source": "github:cycle-five/serve-the-source",
+    "wrangler": "^4"
+  }
+}

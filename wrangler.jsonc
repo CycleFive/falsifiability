@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "falsifiability",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The Worker runs first so "/" can answer Accept: text/markdown with index.md.
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "falsifiability.fyi", "custom_domain": true },
+    { "pattern": "www.falsifiability.fyi", "custom_domain": true }
+  ]
+}
